@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computer Networks Lab Manual — Ayesha Qaisar</title><meta name="description" content="Explore the OSI and TCP/IP models layer by layer and calculate subnets interactively — a hands-on lab manual demo. Interactive demo by Ayesha Qaisar, Web Developer, Researcher and Mentor.">
+<style>:root{--peach:#E8CFC0;--cream:#F8EDE5;--dusty:#D9B8A5;--char:#1D2227;--navy:#172333;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--cream);color:var(--char);line-height:1.6}
+header{background:linear-gradient(135deg,var(--navy),var(--char));color:#fff;padding:28px 20px}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+.brand{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--peach);font-weight:700}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.1;margin:10px 0}h2{color:var(--navy)} .sub{color:#e8ddd6;max-width:760px}
+.badge{display:inline-block;background:var(--peach);color:var(--navy);padding:4px 12px;border-radius:999px;font-weight:700;font-size:13px}
+main{padding:28px 0 50px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #ead9cc;border-radius:18px;padding:20px;box-shadow:0 8px 28px rgba(23,35,51,.07)}
+label{font-weight:650;font-size:14px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d8c2b2;border-radius:10px;margin:6px 0 12px;font:inherit;background:#fff}
+button{background:var(--navy);color:#fff;border:0;padding:11px 18px;border-radius:999px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}button:hover{background:#24344d}button.alt{background:var(--peach);color:var(--navy)}button.danger{background:#8b2e2e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}th{background:var(--cream)}
+pre,.out{background:var(--navy);color:#f3e7dd;padding:16px;border-radius:12px;overflow:auto;white-space:pre-wrap;min-height:70px}
+.pill{display:inline-block;background:var(--cream);border:1px solid var(--dusty);padding:3px 10px;border-radius:999px;margin:3px;font-size:13px}
+.layer{cursor:pointer}.layer:hover,.layer.active{background:var(--peach)}
+.bar{height:14px;background:#eee;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--navy);width:0;transition:width .3s}
+footer{background:var(--navy);color:#fff;padding:36px 20px;text-align:center}footer a{color:var(--peach);font-weight:700}
+.cta{display:inline-block;background:var(--peach);color:var(--navy)!important;padding:12px 22px;border-radius:999px;text-decoration:none;margin:8px}
+.small{font-size:13px;color:#5b6570}.stat{font-size:30px;font-weight:800;color:var(--navy)}
+canvas{width:100%;height:260px;background:#fff;border:1px solid #ead9cc;border-radius:12px}
+:focus-visible{outline:3px solid var(--dusty);outline-offset:2px}
+</style></head><body>
+<header><div class="wrap"><div class="brand">Ayesha Qaisar — Web Developer · Researcher · Mentor</div>
+<h1>Computer Networks Lab Manual</h1><p class="sub">Explore the OSI and TCP/IP models layer by layer and calculate subnets interactively — a hands-on lab manual demo.</p><span class="badge">Interactive Demo — sample data is labelled as sample</span></div></header>
+<main class="wrap">
+<div class="grid"><section class="card"><h2>OSI Model — click a layer</h2><div id="layers"></div></section>
+<section class="card"><h2 id="lt">Select a layer</h2><p id="ld">Click any OSI layer to see what it does, its protocols and a real example.</p><div id="lp"></div>
+<h3>TCP/IP model</h3><p><span class="pill">Application</span><span class="pill">Transport</span><span class="pill">Internet</span><span class="pill">Network Access</span></p>
+<p class="small">TCP/IP collapses the seven OSI layers into four practical layers used on the real internet.</p></section></div>
+<section class="card" style="margin-top:18px"><h2>Subnet Calculator</h2>
+<div class="grid"><div><label>IP address</label><input id="ip" value="192.168.1.10"></div>
+<div><label>Prefix length (CIDR)</label><input id="cidr" type="number" min="0" max="32" value="24"></div></div>
+<button onclick="calc()">Calculate subnet</button><pre id="out">Enter an IP and prefix, then calculate.</pre></section>
+<section class="card" style="margin-top:18px"><h2>Quick check</h2><p>Which layer is responsible for IP addressing and routing?</p>
+<button class="alt" onclick="ans(this,false)">Transport</button><button class="alt" onclick="ans(this,true)">Network</button><button class="alt" onclick="ans(this,false)">Data Link</button>
+<p id="quiz" class="small"></p></section>
+
+<section class="card" style="margin-top:22px"><h2>Need a full-stack website or application like this?</h2>
+<p>I build complete full-stack websites and web applications — front end, back end, database and deployment — for businesses, educators and professionals. This page is a free interactive demo of the concept, running entirely in your browser.</p>
+<p><a class="cta" href="https://ayeshaqaisar.aychstx.workers.dev">Visit my website</a> <a class="cta" href="mailto:aychstx@gmail.com">aychstx@gmail.com</a></p></section>
+</main><footer><p><strong>Ayesha Qaisar</strong> — Web Developer, Researcher, Mentor</p>
+<p><a href="https://ayeshaqaisar.aychstx.workers.dev">ayeshaqaisar.aychstx.workers.dev</a> · <a href="mailto:aychstx@gmail.com">aychstx@gmail.com</a></p>
+<p class="small" style="color:#cbb">Interactive demo. No data leaves your browser; nothing you enter is stored or sent anywhere.</p></footer>
+<script>
+const L=[[7,'Application','User-facing services: web, email, file transfer.','HTTP, HTTPS, DNS, SMTP','Opening a website in your browser'],
+[6,'Presentation','Translation, encryption and compression of data.','TLS, JPEG, UTF-8','HTTPS encrypting a login form'],
+[5,'Session','Opens, manages and closes communication sessions.','NetBIOS, RPC','Keeping you signed in during a call'],
+[4,'Transport','End-to-end delivery, ports, reliability (TCP) or speed (UDP).','TCP, UDP','TCP re-sending a lost packet'],
+[3,'Network','Logical IP addressing and routing between networks.','IP, ICMP, OSPF','A router choosing the next hop'],
+[2,'Data Link','Frames and MAC addresses on the local network.','Ethernet, Wi-Fi (802.11)','A switch forwarding by MAC address'],
+[1,'Physical','Bits as electrical, light or radio signals.','Cables, fibre, radio','Signals travelling through fibre optic cable']];
+const box=document.getElementById('layers');
+L.forEach(([n,name,d,p,ex])=>{const el=document.createElement('div');el.className='card layer';el.style.margin='8px 0';el.innerHTML=`<strong>${n}. ${name}</strong>`;
+el.onclick=()=>{document.querySelectorAll('.layer').forEach(x=>x.classList.remove('active'));el.classList.add('active');
+document.getElementById('lt').textContent=n+'. '+name+' Layer';document.getElementById('ld').textContent=d+' Example: '+ex+'.';
+document.getElementById('lp').innerHTML=p.split(', ').map(x=>`<span class="pill">${x}</span>`).join('')};box.appendChild(el)});
+function ipToInt(s){const p=s.trim().split('.');if(p.length!==4||p.some(x=>!/^\d+$/.test(x)||+x>255))return null;return p.reduce((a,x)=>(a<<8)+ +x,0)>>>0}
+function intToIp(n){return [24,16,8,0].map(s=>(n>>>s)&255).join('.')}
+function calc(){const ip=ipToInt(document.getElementById('ip').value),c=+document.getElementById('cidr').value,out=document.getElementById('out');
+if(ip===null||c<0||c>32){out.textContent='Please enter a valid IPv4 address and a prefix between 0 and 32.';return}
+const mask=c===0?0:(0xFFFFFFFF<<(32-c))>>>0,net=(ip&mask)>>>0,bcast=(net|(~mask>>>0))>>>0,hosts=c>=31?Math.pow(2,32-c):Math.pow(2,32-c)-2;
+out.textContent=`Network address : ${intToIp(net)}/${c}\nSubnet mask     : ${intToIp(mask)}\nBroadcast       : ${intToIp(bcast)}\nFirst host      : ${c>=31?intToIp(net):intToIp(net+1)}\nLast host       : ${c>=31?intToIp(bcast):intToIp(bcast-1)}\nUsable hosts    : ${hosts.toLocaleString()}`}
+function ans(b,ok){document.getElementById('quiz').textContent=ok?'Correct — the Network layer handles IP addressing and routing.':'Not quite — try again.'}
+calc();
+</script></body></html>
